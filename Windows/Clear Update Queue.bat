@@ -16,4 +16,12 @@ NET START BITS
 BITSADMIN /RESET /ALLUSERS
 
 NET START wuauserv
-wuauclt /detectnow
+IF EXIST "%WINDIR%\system32\usoclient.exe" (
+    usoclient startinteractivescan
+    start ms-settings:windowsupdate
+) ELSE (
+    wuauclt /detectnow
+    shutdown /r /t 60
+    ECHO The system will restart in a minute.
+    pause > nul
+)
